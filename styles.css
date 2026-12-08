@@ -1,0 +1,261 @@
+/* =========================================
+   THE HAIR COLLECTIVE – Base Styles
+   Palette & type taken from the Canva deck
+   ========================================= */
+
+:root {
+  /* Colors */
+  --black:  #0d0d0a;   /* deck background */
+  --taupe:  #cbbfb1;   /* light section background */
+  --green:  #1f3b2f;   /* Dark Hunter Green */
+  --white:  #f8f6f1;   /* Winter White */
+  --gold:   #b8923f;   /* Gold Accents */
+  --ink:    #2b2a26;   /* text on taupe */
+
+  /* Fonts */
+  --font-heading: 'Bellefair', Georgia, serif;
+  --font-script:  'Mr Dafoe', cursive;
+  --font-body:    'Lato', Arial, sans-serif;
+
+  /* Spacing */
+  --pad: clamp(1.5rem, 5vw, 4rem);
+  --max: 1200px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  background: var(--black);
+}
+
+a { color: inherit; }
+
+/* ---------- Typography ---------- */
+.heading,
+.heading-caps {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  margin-bottom: 1.5rem;
+}
+
+.heading-caps { text-transform: uppercase; color: var(--white); }
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+}
+
+.center { text-align: center; }
+.intro  { max-width: 600px; margin: 0 auto 2.5rem; }
+
+/* ---------- Section color themes ---------- */
+section, .site-footer { padding: var(--pad); }
+
+.section-dark  { background: var(--black); color: var(--white); }
+.section-taupe { background: var(--taupe); color: var(--ink); }
+.section-green { background: var(--green); color: var(--white); }
+
+/* ---------- Rules (divider lines) ---------- */
+.rule { border: none; height: 1px; margin: 1.5rem 0; }
+.rule-light { background: var(--taupe); }
+.rule-dark  { background: var(--ink); max-width: 750px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  transition: background 0.3s, color 0.3s;
+}
+.btn-gold { color: var(--gold); background: transparent; }
+.btn-gold:hover,
+.btn-gold:focus-visible { background: var(--gold); color: var(--black); }
+
+/* ---------- Logo (THE | HAIR COLLECTIVE) ---------- */
+.logo,
+.logo-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.logo-bar {
+  display: inline-block;
+  width: 1px;
+  height: 2.2em;
+  background: currentColor;
+}
+.logo-card {
+  background: #fff;
+  color: var(--black);
+  padding: 4rem 2.5rem;
+  margin-top: 2.5rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem var(--pad);
+  background: rgba(13, 13, 10, 0.95);
+  border-bottom: 1px solid rgba(203, 191, 177, 0.25);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.main-nav a:not(.btn) {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+}
+.main-nav a:not(.btn):hover { color: var(--gold); }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; }
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 9vw, 8rem);
+  line-height: 1;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--taupe);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+.hero-tagline { margin: 0; }
+
+/* ---------- Split layout (text left / media right) ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--pad);
+  align-items: start;
+}
+/* ---------- Signature cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.card p   { min-height: 3.5em; margin-bottom: 1.5rem; }
+/* ---------- Services ---------- */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: var(--max);
+  margin: 0 auto 3rem;
+}
+.service {
+  border: 1px solid rgba(184, 146, 63, 0.5);
+  padding: 2rem;
+  text-align: center;
+}
+.service .script { color: var(--gold); margin-top: 0; }
+
+/* ---------- Footer / Contact ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pad);
+  align-items: center;
+}
+
+.contact-list { list-style: none; }
+.contact-list li {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--taupe);
+}
+.contact-list li:last-child { border-bottom: none; }
+.contact-list a {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  text-decoration: none;
+}
+.contact-list a:hover { color: var(--gold); }
+
+.copyright {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(203, 191, 177, 0.25);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.page-section { min-height: 65vh; }
+.signature-section { padding-top: 0; }
+.contact-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pad);
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .site-header { justify-content: center; }
+  .main-nav { justify-content: center; gap: 0.75rem 1rem; }
+  .main-nav a:not(.btn) { font-size: 0.7rem; }
+  .split { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .site-footer, .contact-page { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .main-nav { gap: 0.5rem 0.75rem; }
+  .main-nav .btn { padding: 0.6rem 0.8rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .logo-card { padding: 2rem 1rem; }
+}
